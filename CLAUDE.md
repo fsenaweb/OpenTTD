@@ -23,7 +23,8 @@ foco em recuperar empresas de transporte quebradas. O nome continua OpenTTD.
 - Windows e Linux precisam compilar. Nada específico de um só sistema.
 - Siga o CODINGSTYLE.md.
 - Toda ação que altera o estado do jogo passa pelo sistema de comandos.
-- Todo dado novo entra no save/load, com nova versão de savegame.
+- Todo dado novo entra no save/load, em campo com nome próprio e sem criar
+  número de versão (evita colisão com o upstream). Saves antigos têm de abrir.
 - Regra nova vem com teste.
 - Texto visível vai para src/lang (english.txt e brazilian_portuguese.txt).
 - Gráficos e sons: só OpenGFX, OpenSFX, OpenMSX ou material próprio.

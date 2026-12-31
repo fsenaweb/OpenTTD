@@ -5,7 +5,7 @@ Uma sprint só começa quando a anterior está jogável e testada.
 | Sprint | Entrega | Status |
 |---|---|---|
 | 0 | Base: compilar, CI e mapa do código | feito |
-| 1 | Empresas em crise e modo Recuperação | a fazer |
+| 1 | Empresas em crise e modo Recuperação (ver sprint-1-plano.md) | em andamento |
 | 2 | Participação e dividendos | backlog |
 | 3 | Concessões por ruas úteis, com validade | backlog |
 | 4 | Impostos e orçamento da cidade | backlog |
