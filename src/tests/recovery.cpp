@@ -117,3 +117,20 @@ TEST_CASE("Recovery - deadline")
 	/* Meeting the goals in the very last month still counts. */
 	CHECK(GetRecoveryStatus(progress, 0, 120000) == RecoveryStatus::Won);
 }
+
+TEST_CASE("Recovery - start values follow the inflation")
+{
+	static constexpr uint64_t NO_INFLATION = 1 << 16;
+
+	CHECK(GetRecoveryStartLoan(RecoveryMode::Medium, NO_INFLATION) == 300000);
+	CHECK(GetRecoveryStartMoney(RecoveryMode::Medium, NO_INFLATION) == 40000);
+	CHECK(GetRecoveryStartLoan(RecoveryMode::Medium, NO_INFLATION * 2) == 600000);
+	CHECK(GetRecoveryStartMoney(RecoveryMode::Medium, NO_INFLATION * 2) == 80000);
+
+	/* 300000 * 1.05 is 315000, but the loan can only be changed in fixed steps. */
+	CHECK(GetRecoveryStartLoan(RecoveryMode::Medium, NO_INFLATION * 105 / 100 + 1) == 310000);
+
+	/* The maximum inflation must not overflow. */
+	CHECK(GetRecoveryStartLoan(RecoveryMode::Hard, MAX_INFLATION) > GetRecoveryStartLoan(RecoveryMode::Easy, MAX_INFLATION));
+	CHECK(GetRecoveryStartLoan(RecoveryMode::Hard, MAX_INFLATION) % LOAN_INTERVAL == 0);
+}

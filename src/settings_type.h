@@ -13,6 +13,7 @@
 #include "command_type.h"
 #include "timer/timer_game_calendar.h"
 #include "economy_type.h"
+#include "recovery_type.h"
 #include "town_type.h"
 #include "transport_type.h"
 #include "network/network_type.h"
@@ -165,6 +166,7 @@ struct DifficultySettings {
 	bool disasters; ///< are disasters enabled
 	uint8_t town_council_tolerance; ///< minimum required town ratings to be allowed to demolish stuff
 	bool infinite_money; ///< whether spending money despite negative balance is allowed
+	RecoveryMode recovery_mode; ///< whether to start with a company in crisis, and how difficult it is
 };
 
 /** Possible values for the `order_review_system` setting. */

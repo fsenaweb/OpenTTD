@@ -47,6 +47,7 @@
 #include "engine_base.h"
 #include "elrail_func.h"
 #include "landscape.h"
+#include "recovery.h"
 #include "rev.h"
 #include "highscore.h"
 #include "crashlog.h"
@@ -859,6 +860,7 @@ static void MakeNewGameDone()
 
 	Company *c = Company::Get(CompanyID::Begin());
 	c->settings = _settings_client.company;
+	StartRecovery(c, _settings_game.difficulty.recovery_mode);
 
 	/* Overwrite colour from settings if needed
 	 * Colours::End corresponds to Random colour */

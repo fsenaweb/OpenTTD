@@ -591,6 +591,12 @@ static const SaveLoad _company_desc[] = {
 	SaveLoad::StructList<SlCompanyLiveries>("liveries", SaveLoadVersion::Liveries),
 	SaveLoad::StructList<SlCompanyEngineRenewsAll>("all_engine_renew_list", SaveLoadVersion::EngineRenewsOwnership),
 	SaveLoad::StructList<SlCompanyEngineRenewsUngrouped>("ungrouped_engine_renew_list", SaveLoadVersion::EngineRenewsOwnership),
+
+	/* Fields of this fork have no version, as it could be used by OpenTTD for something else. Table chunks skip missing fields by name. */
+	SaveLoad::Variable<VarFileType::U8>("recovery_mode", SLE_OBJECT_ADDRESS(CompanyProperties, recovery.mode)),
+	SaveLoad::Variable<VarFileType::I64>("recovery_initial_debt", SLE_OBJECT_ADDRESS(CompanyProperties, recovery.initial_debt)),
+	SaveLoad::Variable<VarFileType::U16>("recovery_months_left", SLE_OBJECT_ADDRESS(CompanyProperties, recovery.months_left)),
+	SaveLoad::Variable<VarFileType::U8>("recovery_profitable_quarters", SLE_OBJECT_ADDRESS(CompanyProperties, recovery.profitable_quarters)),
 };
 
 struct PLYRChunkHandler : ChunkHandler {
