@@ -11,7 +11,7 @@ Sem mudar regras do jogo.
 - [x] Conferir o nome do branch que dispara o CI (hoje: master)
 - [x] Rodar os testes com ctest (100 de 100 no Linux; exige OpenGFX)
 - [x] Atualizar docs/jogo/mapa-codigo.md
-- [x] Listar o que muda para renomear o jogo (ver renomear.md)
-- [ ] CI passar no Windows e no Linux
+- [x] Definir o nome do jogo: continua OpenTTD (ver identidade.md)
+- [x] CI passar no Windows e no Linux
 
 Pronto quando: builds de Windows e Linux passam e o jogo abre.

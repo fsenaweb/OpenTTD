@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Fork do OpenTTD (C++20, GPL v2) que vira um jogo com foco em resgatar
-empresas de transporte quebradas. Nome provisório: "Resgate".
+Fork do OpenTTD (C++20, GPL v2) que amplia a simulação empresarial, com
+foco em recuperar empresas de transporte quebradas. O nome continua OpenTTD.
 
 ## Leia antes de agir
 - docs/jogo/visao.md: o que o jogo é

@@ -19,4 +19,4 @@ Multiplayer com as regras novas, royalties e arte própria.
 
 ## Licença
 GPL v2. Ao distribuir o jogo, publicar o código-fonte correspondente.
-Usar nome próprio, sem marcas nem arte do Transport Tycoon.
+O nome continua OpenTTD (ver identidade.md). Não usar arte do Transport Tycoon.
