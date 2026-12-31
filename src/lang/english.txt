@@ -1327,7 +1327,7 @@ STR_CONFIG_SETTING_INFINITE_MONEY                               :Infinite money:
 STR_CONFIG_SETTING_INFINITE_MONEY_HELPTEXT                      :Allow unlimited spending and disable bankruptcy of companies
 
 STR_CONFIG_SETTING_RECOVERY_MODE                                :Recovery mode: {STRING2}
-STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT                       :Start with a company in crisis, and get it out of debt before the deadline. Only for single player games on a generated map, and not together with infinite money
+STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT                       :Start with a company in crisis, and get it out of debt before the deadline. Can only be changed before starting a game. Only for single player games on a generated map, and not together with infinite money
 ###length 4
 STR_CONFIG_SETTING_RECOVERY_MODE_OFF                            :Off
 STR_CONFIG_SETTING_RECOVERY_MODE_EASY                           :Easy
@@ -3475,6 +3475,7 @@ STR_MAPGEN_TERRAIN_TYPE                                         :{BLACK}Maximum 
 STR_MAPGEN_AVERAGE_HEIGHT                                       :{BLACK}Average height:
 STR_MAPGEN_SEA_LEVEL                                            :{BLACK}Sea level:
 STR_MAPGEN_SEA_LEVEL_TOOLTIP                                    :{BLACK}Select the sea level
+STR_MAPGEN_RECOVERY_MODE                                        :{BLACK}Recovery mode:
 STR_MAPGEN_QUANTITY_OF_RIVERS                                   :{BLACK}Rivers:
 STR_MAPGEN_SMOOTHNESS                                           :{BLACK}Smoothness:
 STR_MAPGEN_VARIETY                                              :{BLACK}Variety distribution:

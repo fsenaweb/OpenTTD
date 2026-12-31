@@ -1328,7 +1328,7 @@ STR_CONFIG_SETTING_INFINITE_MONEY                               :Dinheiro infini
 STR_CONFIG_SETTING_INFINITE_MONEY_HELPTEXT                      :Permitir gastos ilimitados e desativar a falência de empresas
 
 STR_CONFIG_SETTING_RECOVERY_MODE                                :Modo Recuperação: {STRING}
-STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT                       :Começar com uma empresa em crise e tirá-la das dívidas antes do prazo. Só para um jogador em mapa gerado, e não funciona com dinheiro infinito
+STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT                       :Começar com uma empresa em crise e tirá-la das dívidas antes do prazo. Só pode ser alterado antes de iniciar o jogo. Só para um jogador em mapa gerado, e não funciona com dinheiro infinito
 ###length 4
 STR_CONFIG_SETTING_RECOVERY_MODE_OFF                            :Desligado
 STR_CONFIG_SETTING_RECOVERY_MODE_EASY                           :Fácil
@@ -3476,6 +3476,7 @@ STR_MAPGEN_TERRAIN_TYPE                                         :{BLACK}Altura m
 STR_MAPGEN_AVERAGE_HEIGHT                                       :{BLACK}Altura média:
 STR_MAPGEN_SEA_LEVEL                                            :{BLACK}Nível do mar:
 STR_MAPGEN_SEA_LEVEL_TOOLTIP                                    :{BLACK}Escolher o nível do mar
+STR_MAPGEN_RECOVERY_MODE                                        :{BLACK}Modo Recuperação:
 STR_MAPGEN_QUANTITY_OF_RIVERS                                   :{BLACK}Rios:
 STR_MAPGEN_SMOOTHNESS                                           :{BLACK}Regularidade:
 STR_MAPGEN_VARIETY                                              :{BLACK}Distribuição de variedade:

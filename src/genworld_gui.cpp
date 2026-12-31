@@ -133,8 +133,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_generate_landscape_w
 						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_MAPGEN_NUMBER_OF_TOWNS, STR_MAPGEN_NUMBER_OF_TOWNS_TOOLTIP), SetFill(1, 1),
 						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_MAPGEN_NUMBER_OF_INDUSTRIES, STR_MAPGEN_NUMBER_OF_INDUSTRIES_TOOLTIP), SetFill(1, 1),
 						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_MAPGEN_SEA_LEVEL, STR_MAPGEN_SEA_LEVEL_TOOLTIP), SetFill(1, 1),
-						/* Spacer due to fewer items in columns 3-4 than in 1-2. */
-						NWidget(NWID_SPACER), SetFill(1, 1),
+						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_MAPGEN_RECOVERY_MODE, STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT), SetFill(1, 1),
 					EndContainer(),
 
 					/* Widgets on the right side (global column 4). */
@@ -166,8 +165,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_generate_landscape_w
 						NWidget(WWT_DROPDOWN, Colours::Orange, WID_GL_TOWN_PULLDOWN), SetToolTip(STR_MAPGEN_NUMBER_OF_TOWNS_TOOLTIP), SetFill(1, 1),
 						NWidget(WWT_DROPDOWN, Colours::Orange, WID_GL_INDUSTRY_PULLDOWN), SetToolTip(STR_MAPGEN_NUMBER_OF_INDUSTRIES_TOOLTIP), SetFill(1, 1),
 						NWidget(WWT_DROPDOWN, Colours::Orange, WID_GL_WATER_PULLDOWN), SetToolTip(STR_MAPGEN_SEA_LEVEL_TOOLTIP), SetFill(1, 1),
-						/* Spacer due to fewer items in columns 3-4 than in 1-2. */
-						NWidget(NWID_SPACER), SetFill(1, 1),
+						NWidget(WWT_DROPDOWN, Colours::Orange, WID_GL_RECOVERY_PULLDOWN), SetToolTip(STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT), SetFill(1, 1),
 					EndContainer(),
 				EndContainer(),
 			EndContainer(),
@@ -273,7 +271,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_heightmap_load_widge
 						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_MAPGEN_TOWN_NAME_LABEL, STR_MAPGEN_TOWN_NAME_DROPDOWN_TOOLTIP), SetFill(1, 1),
 						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_MAPGEN_NUMBER_OF_TOWNS, STR_MAPGEN_NUMBER_OF_TOWNS_TOOLTIP), SetFill(1, 1),
 						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_MAPGEN_NUMBER_OF_INDUSTRIES, STR_MAPGEN_NUMBER_OF_INDUSTRIES_TOOLTIP), SetFill(1, 1),
-						NWidget(NWID_SPACER), SetFill(1, 1),
+						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_MAPGEN_RECOVERY_MODE, STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT), SetFill(1, 1),
 					EndContainer(),
 
 					/* Right half widgets (global column 4) */
@@ -304,7 +302,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_heightmap_load_widge
 						NWidget(WWT_DROPDOWN, Colours::Orange, WID_GL_TOWNNAME_DROPDOWN), SetToolTip(STR_MAPGEN_TOWN_NAME_DROPDOWN_TOOLTIP), SetFill(1, 1),
 						NWidget(WWT_DROPDOWN, Colours::Orange, WID_GL_TOWN_PULLDOWN), SetToolTip(STR_MAPGEN_NUMBER_OF_TOWNS_TOOLTIP), SetFill(1, 1),
 						NWidget(WWT_DROPDOWN, Colours::Orange, WID_GL_INDUSTRY_PULLDOWN), SetToolTip(STR_MAPGEN_NUMBER_OF_INDUSTRIES_TOOLTIP), SetFill(1, 1),
-						NWidget(NWID_SPACER), SetFill(1, 1),
+						NWidget(WWT_DROPDOWN, Colours::Orange, WID_GL_RECOVERY_PULLDOWN), SetToolTip(STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT), SetFill(1, 1),
 					EndContainer(),
 				EndContainer(),
 			EndContainer(),
@@ -395,6 +393,9 @@ static const StringID _num_inds[]    = {STR_FUNDING_ONLY, STR_MINIMAL, STR_NUM_V
 static const StringID _variety[]     = {STR_VARIETY_NONE, STR_VARIETY_VERY_LOW, STR_VARIETY_LOW, STR_VARIETY_MEDIUM, STR_VARIETY_HIGH, STR_VARIETY_VERY_HIGH};
 static const StringID _average_height[] = {STR_CONFIG_SETTING_AVERAGE_HEIGHT_AUTO, STR_CONFIG_SETTING_AVERAGE_HEIGHT_LOWLANDS, STR_CONFIG_SETTING_AVERAGE_HEIGHT_NORMAL, STR_CONFIG_SETTING_AVERAGE_HEIGHT_PLATEAUS};
 
+static const StringID _recovery_modes[] = {STR_CONFIG_SETTING_RECOVERY_MODE_OFF, STR_CONFIG_SETTING_RECOVERY_MODE_EASY, STR_CONFIG_SETTING_RECOVERY_MODE_MEDIUM, STR_CONFIG_SETTING_RECOVERY_MODE_HARD};
+
+static_assert(std::size(_recovery_modes) == to_underlying(RecoveryMode::End));
 static_assert(std::size(_num_inds) == to_underlying(IndustryDensity::End));
 
 struct GenerateLandscapeWindow : public Window {
@@ -411,6 +412,9 @@ struct GenerateLandscapeWindow : public Window {
 		this->LowerWidget(to_underlying(_settings_newgame.game_creation.landscape) + WID_GL_TEMPERATE);
 
 		this->mode = this->window_number;
+
+		/* There is no company in the scenario editor. */
+		this->SetWidgetDisabledState(WID_GL_RECOVERY_PULLDOWN, _game_mode == GameMode::Editor);
 
 		/* Disable town and industry in SE */
 		this->SetWidgetDisabledState(WID_GL_TOWN_PULLDOWN, _game_mode == GameMode::Editor);
@@ -464,6 +468,9 @@ struct GenerateLandscapeWindow : public Window {
 					return GetString(STR_NUM_CUSTOM_NUMBER, _settings_newgame.game_creation.custom_industry_number);
 				}
 				return GetString(_num_inds[to_underlying(_settings_newgame.difficulty.industry_density)]);
+
+			case WID_GL_RECOVERY_PULLDOWN:
+				return GetString(_game_mode == GameMode::Editor ? STR_CONFIG_SETTING_OFF : _recovery_modes[to_underlying(_settings_newgame.difficulty.recovery_mode)]);
 
 			case WID_GL_MAX_HEIGHT_PULLDOWN:
 				if (_settings_newgame.difficulty.terrain_type == GenworldMaxHeight::Custom) {
@@ -616,6 +623,10 @@ struct GenerateLandscapeWindow : public Window {
 				d = GetStringBoundingBox(GetString(STR_NUM_CUSTOM_NUMBER, GetParamMaxValue(IndustryPool::MAX_SIZE)));
 				break;
 
+			case WID_GL_RECOVERY_PULLDOWN:
+				strs = _recovery_modes;
+				break;
+
 			case WID_GL_MAX_HEIGHT_PULLDOWN:
 				strs = _max_height;
 				d = GetStringBoundingBox(GetString(STR_TERRAIN_TYPE_CUSTOM_VALUE, GetParamMaxValue(MAX_MAP_HEIGHT_LIMIT)));
@@ -677,6 +688,10 @@ struct GenerateLandscapeWindow : public Window {
 
 			case WID_GL_TOWNNAME_DROPDOWN: // Townname generator
 				ShowDropDownList(this, BuildTownNameDropDown(), _settings_newgame.game_creation.town_name, WID_GL_TOWNNAME_DROPDOWN);
+				break;
+
+			case WID_GL_RECOVERY_PULLDOWN: // Recovery mode
+				ShowDropDownMenu(this, _recovery_modes, to_underlying(_settings_newgame.difficulty.recovery_mode), WID_GL_RECOVERY_PULLDOWN, 0, 0);
 				break;
 
 			case WID_GL_INDUSTRY_PULLDOWN: // Number of industries
@@ -888,6 +903,11 @@ struct GenerateLandscapeWindow : public Window {
 					ShowQueryString(GetString(STR_JUST_INT, _settings_newgame.game_creation.custom_town_number), STR_MAPGEN_NUMBER_OF_TOWNS, 5, this, CS_NUMERAL, {});
 				}
 				_settings_newgame.difficulty.number_towns = index;
+				break;
+
+			case WID_GL_RECOVERY_PULLDOWN:
+				_settings_newgame.difficulty.recovery_mode = static_cast<RecoveryMode>(index);
+				SetWindowDirty(WindowClass::GameOptions, GameOptionsWindowNumber::GameOptions);
 				break;
 
 			case WID_GL_TOWNNAME_DROPDOWN: // Town names
