@@ -1326,6 +1326,14 @@ STR_CONFIG_SETTING_SECONDS_VALUE                                :{COMMA}{NBSP}se
 STR_CONFIG_SETTING_INFINITE_MONEY                               :Infinite money: {STRING2}
 STR_CONFIG_SETTING_INFINITE_MONEY_HELPTEXT                      :Allow unlimited spending and disable bankruptcy of companies
 
+STR_CONFIG_SETTING_RECOVERY_MODE                                :Recovery mode: {STRING2}
+STR_CONFIG_SETTING_RECOVERY_MODE_HELPTEXT                       :Start with a company in crisis, and get it out of debt before the deadline. Only for single player games on a generated map, and not together with infinite money
+###length 4
+STR_CONFIG_SETTING_RECOVERY_MODE_OFF                            :Off
+STR_CONFIG_SETTING_RECOVERY_MODE_EASY                           :Easy
+STR_CONFIG_SETTING_RECOVERY_MODE_MEDIUM                         :Medium
+STR_CONFIG_SETTING_RECOVERY_MODE_HARD                           :Hard
+
 STR_CONFIG_SETTING_MAXIMUM_INITIAL_LOAN                         :Maximum initial loan: {STRING2}
 STR_CONFIG_SETTING_MAXIMUM_INITIAL_LOAN_HELPTEXT                :Maximum amount a company can loan (without taking inflation into account). If set to "No loan", no money will be available unless provided by a Game Script or the "Infinite money" setting
 STR_CONFIG_SETTING_MAXIMUM_INITIAL_LOAN_VALUE                   :{CURRENCY_LONG}

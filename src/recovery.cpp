@@ -9,6 +9,9 @@
 
 #include "stdafx.h"
 
+#include "company_base.h"
+#include "economy_func.h"
+#include "network/network.h"
 #include "recovery.h"
 
 #include "safeguards.h"
@@ -30,6 +33,29 @@ static const EnumIndexArray<RecoveryRules, RecoveryMode, RecoveryMode::End> _rec
 const RecoveryRules &GetRecoveryRules(RecoveryMode mode)
 {
 	return _recovery_rules[mode];
+}
+
+/**
+ * Get the loan of a company at the start of a recovery.
+ * @param mode The difficulty.
+ * @param inflation The inflation of the prices, with a 16 bit fractional part.
+ * @return The loan, rounded down to the steps in which a loan can be changed.
+ */
+Money GetRecoveryStartLoan(RecoveryMode mode, uint64_t inflation)
+{
+	int64_t loan = GetRecoveryRules(mode).debt.base() * inflation >> 16;
+	return loan / LOAN_INTERVAL * LOAN_INTERVAL;
+}
+
+/**
+ * Get the money of a company at the start of a recovery.
+ * @param mode The difficulty.
+ * @param inflation The inflation of the prices, with a 16 bit fractional part.
+ * @return The money.
+ */
+Money GetRecoveryStartMoney(RecoveryMode mode, uint64_t inflation)
+{
+	return static_cast<int64_t>(GetRecoveryRules(mode).cash.base() * inflation >> 16);
 }
 
 /**
@@ -73,4 +99,29 @@ RecoveryStatus GetRecoveryStatus(const RecoveryProgress &progress, Money money, 
 	}
 
 	return progress.months_left == 0 ? RecoveryStatus::Lost : RecoveryStatus::InProgress;
+}
+
+/**
+ * Put a new company in crisis. Does nothing when the recovery mode can not be used in this game.
+ * @param c The company, which must not have done anything yet.
+ * @param mode The difficulty.
+ */
+void StartRecovery(Company *c, RecoveryMode mode)
+{
+	if (mode == RecoveryMode::Off) return;
+	/* The rules are made for a single player, and are pointless without a limit on the money. */
+	if (_networking || _settings_game.difficulty.infinite_money) return;
+
+	c->recovery.mode = mode;
+	c->recovery.initial_debt = GetRecoveryStartLoan(mode, _economy.inflation_prices);
+	c->recovery.months_left = GetRecoveryRules(mode).years * 12;
+	c->recovery.profitable_quarters = 0;
+
+	c->current_loan = c->recovery.initial_debt;
+	c->money = GetRecoveryStartMoney(mode, _economy.inflation_prices);
+	/* The debt can be higher than the normal limit, which would make the company go bankrupt right away. */
+	c->max_loan = c->recovery.initial_debt;
+
+	/* Do not spend the little money there is on replacing the old vehicles, unless the player asks for it. */
+	c->settings.engine_renew = false;
 }

@@ -387,6 +387,7 @@ add_files(
     random_access_file_type.h
     recovery.cpp
     recovery.h
+    recovery_type.h
     rev.h
     road.cpp
     road.h

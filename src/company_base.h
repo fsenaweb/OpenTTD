@@ -17,6 +17,7 @@
 #include "timer/timer_game_economy.h"
 #include "settings_type.h"
 #include "group.h"
+#include "recovery_type.h"
 
 static const Money COMPANY_MAX_LOAN_DEFAULT = INT64_MIN;
 
@@ -128,6 +129,8 @@ struct CompanyProperties {
 	EngineRenewList all_engine_renew_list{}; ///< Engine renewals of this company for all vehicles.
 	EngineRenewList ungrouped_engine_renew_list{}; ///< Engine renewals of this company for ungrouped vehicles.
 	CompanySettings settings{}; ///< settings specific for each company
+
+	RecoveryProgress recovery{}; ///< Progress of the recovery mode, if it is used.
 };
 
 struct Company : CompanyProperties, CompanyPool::PoolItem<&_company_pool> {
