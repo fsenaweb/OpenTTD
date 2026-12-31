@@ -2,13 +2,16 @@
 
 Sem mudar regras do jogo.
 
-- [ ] Compilar e rodar no meu sistema (ver compilar.md)
-- [ ] Ativar o GitHub Actions no fork
-- [ ] Revisar os workflows existentes: já há CI de Linux e Windows.
-      Manter só o necessário e desativar publicação (Steam, GOG, CDN)
-- [ ] Conferir o nome do branch que dispara o CI (hoje: master)
-- [ ] Rodar os testes com ctest
-- [ ] Atualizar docs/jogo/mapa-codigo.md
-- [ ] Listar o que muda para renomear o jogo
+- [x] Compilar e rodar no meu sistema (ver compilar.md)
+- [x] Ativar o GitHub Actions no fork
+- [x] Revisar os workflows existentes: já há CI de Linux e Windows.
+      Manter só o necessário e desativar publicação (Steam, GOG, CDN).
+      Desativados no GitHub, sem apagar arquivos: Release, Preview,
+      Preview publish e Update 'work: needs rebase' label
+- [x] Conferir o nome do branch que dispara o CI (hoje: master)
+- [x] Rodar os testes com ctest (100 de 100 no Linux; exige OpenGFX)
+- [x] Atualizar docs/jogo/mapa-codigo.md
+- [x] Listar o que muda para renomear o jogo (ver renomear.md)
+- [ ] CI passar no Windows e no Linux
 
 Pronto quando: builds de Windows e Linux passam e o jogo abre.
