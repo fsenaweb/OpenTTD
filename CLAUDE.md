@@ -1,0 +1,34 @@
+# CLAUDE.md
+
+Fork do OpenTTD (C++20, GPL v2) que vira um jogo com foco em resgatar
+empresas de transporte quebradas. Nome provisório: "Resgate".
+
+## Leia antes de agir
+- docs/jogo/visao.md: o que o jogo é
+- docs/jogo/sprints.md: ordem das entregas
+- docs/jogo/mapa-codigo.md: onde mexer
+- COMPILING.md e CODINGSTYLE.md: regras do projeto original
+
+## Como trabalhar comigo
+- Sou programador PHP/JavaScript. Explique as decisões de C++.
+- Responda em português. Código e comentários em inglês, como o original.
+- Antes de codar: apresente o plano e aguarde aprovação.
+- Procure o que já existe antes de criar.
+- Discorde do que for inviável ou mal desenhado.
+- Mudanças pequenas, um assunto por commit.
+- NUNCA coloque assinatura do Claude Code em commits ou PRs: nada de
+  `Co-Authored-By: Claude`, "Generated with Claude Code" ou similar.
+
+## Regras técnicas
+- Windows e Linux precisam compilar. Nada específico de um só sistema.
+- Siga o CODINGSTYLE.md.
+- Toda ação que altera o estado do jogo passa pelo sistema de comandos.
+- Todo dado novo entra no save/load, com nova versão de savegame.
+- Regra nova vem com teste.
+- Texto visível vai para src/lang (english.txt e brazilian_portuguese.txt).
+- Gráficos e sons: só OpenGFX, OpenSFX, OpenMSX ou material próprio.
+
+## Upstream
+- Este é um fork independente. NUNCA abra PR ou issue em OpenTTD/OpenTTD:
+  o AGENTS.md deles recusa contribuições geradas por IA.
+- Mantenha as mudanças isoladas para facilitar trazer atualizações.
