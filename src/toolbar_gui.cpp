@@ -29,6 +29,7 @@
 #include "strings_func.h"
 #include "company_func.h"
 #include "company_gui.h"
+#include "recovery_gui.h"
 #include "vehicle_base.h"
 #include "cheat_func.h"
 #include "transparency_gui.h"
@@ -220,6 +221,9 @@ static CallBackFunction ToolbarPauseClick(Window *)
 
 	if (Command<Commands::Pause>::Post(PauseMode::Normal, _pause_mode.None())) {
 		SndConfirmBeep();
+	} else {
+		/* The game can not continue after a failed recovery; explain why. */
+		ShowRecoveryWindow();
 	}
 	return CallBackFunction::None;
 }

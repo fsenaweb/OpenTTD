@@ -21,6 +21,7 @@
 #include "tile_map.h"
 #include "texteff.hpp"
 #include "misc_cmd.h"
+#include "recovery.h"
 #include "video/video_driver.hpp"
 
 #include "table/strings.h"
@@ -182,6 +183,10 @@ CommandCost CmdPause(DoCommandFlags flags, PauseMode mode, bool pause)
 
 		default: return CMD_ERROR;
 	}
+
+	/* A failed recovery is the end of the game. */
+	if (mode == PauseMode::Normal && !pause && Company::IsValidID(_local_company) && IsRecoveryLost(Company::Get(_local_company)->recovery)) return CMD_ERROR;
+
 	if (flags.Test(DoCommandFlag::Execute)) {
 		if (mode == PauseMode::Normal && _pause_mode.Test(PauseMode::Error)) {
 			ShowQuery(

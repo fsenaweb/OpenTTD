@@ -72,6 +72,8 @@ enum CompanyFinancesWidgets : WidgetID {
 	WID_CF_INCREASE_LOAN,  ///< Increase loan.
 	WID_CF_REPAY_LOAN,     ///< Decrease loan..
 	WID_CF_INFRASTRUCTURE, ///< View company infrastructure.
+	WID_CF_SEL_RECOVERY,   ///< Selection of the recovery button.
+	WID_CF_RECOVERY,       ///< View the progress of the recovery mode.
 };
 
 

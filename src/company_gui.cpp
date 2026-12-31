@@ -43,6 +43,7 @@
 #include "timer/timer.h"
 #include "timer/timer_window.h"
 #include "core/string_consumer.hpp"
+#include "recovery_gui.h"
 
 #include "widgets/company_widget.h"
 
@@ -338,6 +339,9 @@ static constexpr std::initializer_list<NWidgetPart> _nested_company_finances_wid
 			NWidget(WWT_PUSHTXTBTN, Colours::Grey, WID_CF_INFRASTRUCTURE), SetFill(1, 0), SetStringTip(STR_FINANCES_INFRASTRUCTURE_BUTTON, STR_COMPANY_VIEW_INFRASTRUCTURE_TOOLTIP),
 		EndContainer(),
 	EndContainer(),
+	NWidget(NWID_SELECTION, Colours::Invalid, WID_CF_SEL_RECOVERY),
+		NWidget(WWT_PUSHTXTBTN, Colours::Grey, WID_CF_RECOVERY), SetFill(1, 0), SetStringTip(STR_FINANCES_RECOVERY_BUTTON, STR_FINANCES_RECOVERY_TOOLTIP),
+	EndContainer(),
 };
 
 /** Window class displaying the company finances. */
@@ -465,6 +469,17 @@ struct CompanyFinancesWindow : Window {
 		CompanyID company = this->window_number;
 		plane = (company != _local_company) ? SZSP_NONE : 0;
 		this->GetWidget<NWidgetStacked>(WID_CF_SEL_BUTTONS)->SetDisplayedPlane(plane);
+		this->GetWidget<NWidgetStacked>(WID_CF_SEL_RECOVERY)->SetDisplayedPlane(this->GetRecoveryPlane());
+	}
+
+	/**
+	 * Get the plane of the recovery button, which is only shown to the owner during a recovery.
+	 * @return The plane to display.
+	 */
+	int GetRecoveryPlane() const
+	{
+		CompanyID company = this->window_number;
+		return company == _local_company && Company::Get(company)->recovery.mode != RecoveryMode::Off ? 0 : SZSP_NONE;
 	}
 
 	void OnPaint() override
@@ -482,7 +497,8 @@ struct CompanyFinancesWindow : Window {
 			/* Check that the loan buttons are shown only when the user owns the company. */
 			CompanyID company = this->window_number;
 			int req_plane = (company != _local_company) ? SZSP_NONE : 0;
-			if (req_plane != this->GetWidget<NWidgetStacked>(WID_CF_SEL_BUTTONS)->shown_plane) {
+			if (req_plane != this->GetWidget<NWidgetStacked>(WID_CF_SEL_BUTTONS)->shown_plane ||
+					this->GetRecoveryPlane() != this->GetWidget<NWidgetStacked>(WID_CF_SEL_RECOVERY)->shown_plane) {
 				this->SetupWidgets();
 				this->ReInit();
 				return;
@@ -521,6 +537,10 @@ struct CompanyFinancesWindow : Window {
 
 			case WID_CF_INFRASTRUCTURE: // show infrastructure details
 				ShowCompanyInfrastructure(this->window_number);
+				break;
+
+			case WID_CF_RECOVERY: // show the progress of the recovery
+				ShowRecoveryWindow();
 				break;
 		}
 	}

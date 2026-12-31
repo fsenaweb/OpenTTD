@@ -41,6 +41,7 @@ add_files(
     osk_widget.h
     picker_widget.h
     rail_widget.h
+    recovery_widget.h
     road_widget.h
     screenshot_widget.h
     script_widget.h

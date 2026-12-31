@@ -48,6 +48,7 @@
 #include "elrail_func.h"
 #include "landscape.h"
 #include "recovery.h"
+#include "recovery_gui.h"
 #include "rev.h"
 #include "highscore.h"
 #include "crashlog.h"
@@ -839,6 +840,8 @@ static void OnStartGame(bool dedicated_server)
 	SetLocalCompany(dedicated_server ? COMPANY_SPECTATOR : GetFirstPlayableCompanyID(), true);
 
 	NetworkOnGameStart();
+
+	ShowRecoveryOnGameStart();
 
 	/* Execute the game-start script */
 	IConsoleCmdExec("exec scripts/game_start.scr 0");

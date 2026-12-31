@@ -60,6 +60,7 @@
 #include "timer/timer.h"
 #include "timer/timer_game_calendar.h"
 #include "timer/timer_game_economy.h"
+#include "recovery.h"
 
 #include "table/strings.h"
 #include "table/pricebase.h"
@@ -1967,6 +1968,7 @@ static const IntervalTimer<TimerGameEconomy> _economy_companies_monthly({ TimerG
 {
 	CompaniesGenStatistics();
 	CompaniesPayInterest();
+	UpdateRecoveries();
 	HandleEconomyFluctuations();
 });
 

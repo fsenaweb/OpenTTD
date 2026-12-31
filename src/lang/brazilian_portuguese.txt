@@ -906,6 +906,11 @@ STR_NEWS_COMPANY_MERGER_TITLE                                   :{BIG_FONT}{BLAC
 STR_NEWS_COMPANY_MERGER_DESCRIPTION                             :{BIG_FONT}{BLACK}{STRING} foi vendida para {STRING} por {CURRENCY_LONG}!
 STR_NEWS_COMPANY_BANKRUPT_TITLE                                 :{BIG_FONT}{BLACK}Falência!
 STR_NEWS_COMPANY_BANKRUPT_DESCRIPTION                           :{BIG_FONT}{BLACK}{STRING} foi fechada pelos credores e todos os seus bens foram vendidos!
+STR_NEWS_RECOVERY_WON_TITLE                                     :{BIG_FONT}{BLACK}Empresa salva!
+STR_NEWS_RECOVERY_WON_DESCRIPTION                               :{BIG_FONT}{BLACK}{COMPANY} controlou suas dívidas e voltou a dar lucro!
+STR_NEWS_RECOVERY_DEADLINE_TITLE                                :{BIG_FONT}{BLACK}Credores perdem a paciência!
+STR_NEWS_RECOVERY_DEADLINE_MONTHS                               :{BIG_FONT}{BLACK}{COMPANY} tem mais {COMMA} {P mês meses} para se recuperar!
+STR_NEWS_RECOVERY_DEADLINE_MINUTES                              :{BIG_FONT}{BLACK}{COMPANY} tem mais {COMMA} minuto{P "" s} para se recuperar!
 STR_NEWS_COMPANY_LAUNCH_TITLE                                   :{BIG_FONT}{BLACK}Nova empresa de transportes!
 STR_NEWS_COMPANY_LAUNCH_DESCRIPTION                             :{BIG_FONT}{BLACK}{STRING} inicia construção perto de {TOWN}!
 STR_NEWS_MERGER_TAKEOVER_TITLE                                  :{BIG_FONT}{BLACK}{STRING} foi comprada por {STRING} por um valor não revelado!
@@ -4066,6 +4071,8 @@ STR_FINANCES_BORROW_TOOLTIP                                     :{BLACK}Aumentar
 STR_FINANCES_REPAY_BUTTON                                       :{BLACK}Pagar {CURRENCY_LONG}
 STR_FINANCES_REPAY_TOOLTIP                                      :{BLACK}Pagar parte do empréstimo. Ctrl+Clique para pagar o máximo possível
 STR_FINANCES_INFRASTRUCTURE_BUTTON                              :{BLACK}Infraestrutura
+STR_FINANCES_RECOVERY_BUTTON                                    :{BLACK}Recuperação
+STR_FINANCES_RECOVERY_TOOLTIP                                   :{BLACK}Mostrar as metas do Modo Recuperação e o tempo restante
 
 # Company view
 STR_COMPANY_VIEW_CAPTION                                        :{WHITE}{COMPANY} {BLACK}{COMPANY_NUM}
@@ -4117,6 +4124,19 @@ STR_COMPANY_VIEW_GIVE_MONEY_QUERY_CAPTION                       :Introduza o val
 
 STR_BUY_COMPANY_MESSAGE                                         :{WHITE}Estamos procurando uma empresa de transportes para comprar a nossa empresa.{}{}Você deseja comprar {COMPANY} por {CURRENCY_LONG}?
 STR_BUY_COMPANY_HOSTILE_TAKEOVER                                :{WHITE}Na aquisição hostil de {COMPANY} você irá adquirir todos os ativos, liquidar todos os empréstimos e pagar dois anos de lucros.{}{}O total estimado é de {CURRENCY_LONG}.{}{}Você deseja continuar esta aquisição hostil?
+
+# Recovery mode windows
+STR_RECOVERY_CAPTION                                            :{WHITE}Modo Recuperação ({STRING})
+STR_RECOVERY_DEBT                                               :Dívida: {CURRENCY_LONG} (meta: {CURRENCY_LONG} ou menos)
+STR_RECOVERY_BALANCE                                            :Saldo: {CURRENCY_LONG} (meta: não ficar negativo)
+STR_RECOVERY_QUARTERS                                           :Trimestres seguidos com lucro: {COMMA} (meta: {COMMA})
+STR_RECOVERY_CURRENT_QUARTER                                    :Lucro deste trimestre até agora: {CURRENCY_LONG}
+STR_RECOVERY_TIME_LEFT_MONTHS                                   :Tempo restante: {COMMA} {P mês meses}
+STR_RECOVERY_TIME_LEFT_MINUTES                                  :Tempo restante: {COMMA} minuto{P "" s}
+STR_RECOVERY_LOST_CAPTION                                       :{WHITE}A empresa faliu
+STR_RECOVERY_LOST_TEXT                                          :{COMPANY} não se recuperou a tempo e foi fechada pelos credores.{}{}Abra um jogo salvo para tentar de novo ou volte ao menu principal.
+STR_RECOVERY_LOST_LOAD                                          :{BLACK}Abrir jogo
+STR_RECOVERY_LOST_MENU                                          :{BLACK}Menu principal
 
 # Company infrastructure window
 STR_COMPANY_INFRASTRUCTURE_VIEW_CAPTION                         :{WHITE}Infraestrutura de {COMPANY}
