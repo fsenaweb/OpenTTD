@@ -1,0 +1,37 @@
+name: CI - Fork
+
+# Reduced CI for the daily work in this fork. The full "CI - Build" and "CodeQL"
+# workflows are disabled on GitHub, and enabled again at the end of each sprint.
+
+on:
+  pull_request:
+    paths-ignore:
+    - '**.md'
+    - 'docs/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux (GCC - SDL3)
+
+    uses: ./.github/workflows/ci-linux.yml
+
+    with:
+      compiler: gcc
+      cxxcompiler: g++
+      libraries: libsdl3-dev
+      extra-cmake-parameters: ""
+
+  windows:
+    name: Windows (x64)
+
+    uses: ./.github/workflows/ci-windows.yml
+
+    with:
+      arch: x64
