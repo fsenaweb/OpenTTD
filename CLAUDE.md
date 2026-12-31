@@ -16,6 +16,8 @@ foco em recuperar empresas de transporte quebradas. O nome continua OpenTTD.
 - Procure o que já existe antes de criar.
 - Discorde do que for inviável ou mal desenhado.
 - Mudanças pequenas, um assunto por commit.
+- NUNCA trabalhe direto na `master`: crie um branch e abra PR dentro do fork
+  (`fsenaweb/OpenTTD`), nunca para o upstream.
 - NUNCA coloque assinatura do Claude Code em commits ou PRs: nada de
   `Co-Authored-By: Claude`, "Generated with Claude Code" ou similar.
 
