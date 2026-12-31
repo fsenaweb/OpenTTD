@@ -37,11 +37,12 @@ public:
 
 	/**
 	 * Check whether a survey is possible.
-	 * @return \c true.
+	 * This is a modified game, so its data must not end up in the statistics of the official OpenTTD survey.
+	 * @return \c false.
 	 */
 	static constexpr bool IsSurveyPossible()
 	{
-		return true;
+		return false;
 	}
 
 private:
