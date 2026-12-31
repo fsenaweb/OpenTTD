@@ -31,7 +31,10 @@ uint8_t CountProfitableQuarters(uint8_t previous, Money income, Money expenses);
 Money GetRecoveryStartLoan(RecoveryMode mode, uint64_t inflation);
 Money GetRecoveryStartMoney(RecoveryMode mode, uint64_t inflation);
 RecoveryStatus GetRecoveryStatus(const RecoveryProgress &progress, Money money, Money loan);
+bool IsRecoveryLost(const RecoveryProgress &progress);
+RecoveryStatus AdvanceRecoveryMonth(RecoveryProgress &progress, Money money, Money loan);
 
 void StartRecovery(Company *c, RecoveryMode mode);
+void UpdateRecoveries();
 
 #endif /* RECOVERY_H */

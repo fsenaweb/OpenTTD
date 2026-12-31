@@ -749,6 +749,13 @@ enum class WindowClass : uint16_t {
 	 */
 	Help,
 
+	/**
+	 * Recovery mode; %Window numbers:
+	 *   - 0 = #RecoveryWidgets
+	 *   - 1 = #RecoveryLostWidgets
+	 */
+	Recovery,
+
 	Invalid = 0xFFFF, ///< Invalid window.
 };
 

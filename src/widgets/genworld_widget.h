@@ -55,6 +55,8 @@ enum GenerateLandscapeWidgets : WidgetID {
 	WID_GL_VARIETY_PULLDOWN,            ///< Dropdown 'Variety distribution'.
 	WID_GL_AVERAGE_HEIGHT_PULLDOWN,     ///< Dropdown 'Average height'.
 
+	WID_GL_RECOVERY_PULLDOWN,           ///< Dropdown 'Recovery mode'.
+
 	WID_GL_BORDERS_PULLDOWN,            ///< Dropdown 'Map edges'.
 	WID_GL_WATER_NW,                    ///< NW 'Water'/'Freeform'.
 	WID_GL_WATER_NE,                    ///< NE 'Water'/'Freeform'.

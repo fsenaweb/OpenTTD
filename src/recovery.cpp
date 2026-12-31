@@ -9,10 +9,21 @@
 
 #include "stdafx.h"
 
+#include "command_func.h"
 #include "company_base.h"
+#include "company_func.h"
+#include "company_gui.h"
 #include "economy_func.h"
+#include "misc_cmd.h"
 #include "network/network.h"
+#include "news_func.h"
+#include "openttd.h"
 #include "recovery.h"
+#include "recovery_gui.h"
+#include "strings_func.h"
+#include "timer/timer_game_economy.h"
+
+#include "table/strings.h"
 
 #include "safeguards.h"
 
@@ -102,6 +113,32 @@ RecoveryStatus GetRecoveryStatus(const RecoveryProgress &progress, Money money, 
 }
 
 /**
+ * Check whether a recovery has failed. This is final: the goals can not be met anymore.
+ * @param progress The progress of the recovery.
+ * @return \c true iff the time ran out.
+ */
+bool IsRecoveryLost(const RecoveryProgress &progress)
+{
+	return progress.mode != RecoveryMode::Off && progress.months_left == 0;
+}
+
+/**
+ * Let a month pass for a recovery.
+ * @param progress The progress of the recovery, which gets updated.
+ * @param money The current balance of the company.
+ * @param loan The current loan of the company.
+ * @return The outcome.
+ */
+RecoveryStatus AdvanceRecoveryMonth(RecoveryProgress &progress, Money money, Money loan)
+{
+	if (progress.mode == RecoveryMode::Off) return RecoveryStatus::Inactive;
+	if (IsRecoveryLost(progress)) return RecoveryStatus::Lost;
+
+	progress.months_left--;
+	return GetRecoveryStatus(progress, money, loan);
+}
+
+/**
  * Put a new company in crisis. Does nothing when the recovery mode can not be used in this game.
  * @param c The company, which must not have done anything yet.
  * @param mode The difficulty.
@@ -124,4 +161,58 @@ void StartRecovery(Company *c, RecoveryMode mode)
 
 	/* Do not spend the little money there is on replacing the old vehicles, unless the player asks for it. */
 	c->settings.engine_renew = false;
+}
+
+/**
+ * Show a news message about the recovery of a company.
+ * @param c The company.
+ * @param title The title of the message.
+ * @param headline The message itself.
+ */
+static void AddRecoveryNews(const Company *c, StringID title, EncodedString &&headline)
+{
+	AddCompanyNewsItem(std::move(headline), std::make_unique<CompanyNewsInformation>(title, c));
+}
+
+/**
+ * Update the recovery of all companies.
+ * Must be called every economy month, after the statistics of the companies are updated.
+ */
+void UpdateRecoveries()
+{
+	const bool new_quarter = TimerGameEconomy::month % 3 == 0;
+
+	for (Company *c : Company::Iterate()) {
+		RecoveryProgress &progress = c->recovery;
+		if (progress.mode == RecoveryMode::Off || IsRecoveryLost(progress)) continue;
+
+		if (new_quarter) {
+			const CompanyEconomyEntry &quarter = c->old_economy[0];
+			progress.profitable_quarters = CountProfitableQuarters(progress.profitable_quarters, quarter.income, quarter.expenses);
+		}
+
+		switch (AdvanceRecoveryMonth(progress, c->money, c->current_loan)) {
+			case RecoveryStatus::Won:
+				progress = {};
+				/* Go back to the normal limit, unless that would put the company in trouble again. */
+				c->max_loan = c->current_loan <= _economy.max_loan ? COMPANY_MAX_LOAN_DEFAULT : c->current_loan;
+				InvalidateCompanyWindows(c);
+				AddRecoveryNews(c, STR_NEWS_RECOVERY_WON_TITLE, GetEncodedString(STR_NEWS_RECOVERY_WON_DESCRIPTION, c->index));
+				break;
+
+			case RecoveryStatus::Lost:
+				if (c->index != _local_company) break;
+				Command<Commands::Pause>::Post(PauseMode::Normal, true);
+				ShowRecoveryLostWindow();
+				break;
+
+			default:
+				if (progress.months_left == 12 || progress.months_left == 3) {
+					bool wallclock = TimerGameEconomy::UsingWallclockUnits();
+					AddRecoveryNews(c, STR_NEWS_RECOVERY_DEADLINE_TITLE,
+							GetEncodedString(wallclock ? STR_NEWS_RECOVERY_DEADLINE_MINUTES : STR_NEWS_RECOVERY_DEADLINE_MONTHS, c->index, progress.months_left));
+				}
+				break;
+		}
+	}
 }

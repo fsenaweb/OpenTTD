@@ -134,3 +134,43 @@ TEST_CASE("Recovery - start values follow the inflation")
 	CHECK(GetRecoveryStartLoan(RecoveryMode::Hard, MAX_INFLATION) > GetRecoveryStartLoan(RecoveryMode::Easy, MAX_INFLATION));
 	CHECK(GetRecoveryStartLoan(RecoveryMode::Hard, MAX_INFLATION) % LOAN_INTERVAL == 0);
 }
+
+TEST_CASE("Recovery - months pass until the deadline")
+{
+	RecoveryProgress progress = MakeHealthyProgress();
+	progress.months_left = 2;
+
+	CHECK(AdvanceRecoveryMonth(progress, 0, 300000) == RecoveryStatus::InProgress);
+	CHECK(progress.months_left == 1);
+	CHECK_FALSE(IsRecoveryLost(progress));
+
+	CHECK(AdvanceRecoveryMonth(progress, 0, 300000) == RecoveryStatus::Lost);
+	CHECK(progress.months_left == 0);
+	CHECK(IsRecoveryLost(progress));
+}
+
+TEST_CASE("Recovery - a lost recovery can not be won afterwards")
+{
+	RecoveryProgress progress = MakeHealthyProgress();
+	progress.months_left = 0;
+
+	CHECK(AdvanceRecoveryMonth(progress, 1000000, 0) == RecoveryStatus::Lost);
+	CHECK(progress.months_left == 0);
+}
+
+TEST_CASE("Recovery - winning in the last month")
+{
+	RecoveryProgress progress = MakeHealthyProgress();
+	progress.months_left = 1;
+
+	CHECK(AdvanceRecoveryMonth(progress, 0, 120000) == RecoveryStatus::Won);
+}
+
+TEST_CASE("Recovery - nothing happens in a normal game")
+{
+	RecoveryProgress progress;
+
+	CHECK(AdvanceRecoveryMonth(progress, -1000000, 300000) == RecoveryStatus::Inactive);
+	CHECK(progress.months_left == 0);
+	CHECK_FALSE(IsRecoveryLost(progress));
+}
